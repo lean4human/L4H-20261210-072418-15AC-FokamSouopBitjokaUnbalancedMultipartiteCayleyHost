@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072418-15AC-FokamSouopBitjokaUnbalancedMultipartiteCayleyHost",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K_{a_1,\\ldots,a_k}$ be a complete multipartite graph with positive part sizes $a_1,\\ldots,a_k$, at least two of which differ. Determine the minimum order of a finite abelian group that admits a Cayley graph containing $K_{a_1,\\ldots,a_k}$ as an induced subgraph. Is this minimum always $k\\max_{1\\le i\\le k}a_i$?",
+          "title": "Fokam Souop and Bitjoka’s question on the minimum abelian Cayley host of an unbalanced complete multipartite graph",
+          "value": "This determines the exact host order for every unbalanced complete multipartite graph. The formula includes a host of that order and a matching lower bound over all finite abelian groups."
+        },
+        "zh": {
+          "statement": "设 $K_{a_1,\\ldots,a_k}$ 为完全多部图，各部大小 $a_1,\\ldots,a_k$ 均为正整数，且至少有两部大小不同。求有限阿贝尔群 $A$ 的最小阶，要求 $A$ 上存在一个含有 $K_{a_1,\\ldots,a_k}$ 作为诱导子图的凯莱图。这个最小值是否总等于 $k\\max_{1\\le i\\le k}a_i$？",
+          "title": "Fokam Souop 与 Bitjoka 的不均衡完全多部图最小阿贝尔凯莱宿主问题",
+          "value": "这确定了每个不均衡完全多部图的最小宿主阶，同时给出达到该阶的宿主和对所有有限阿贝尔群成立的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "§5, Remark 12, printed and PDF p. 6. The final sentence leaves the unbalanced case open. See also §11, Problem 7, final paragraph, p. 19.",
+        "path": "README.md",
+        "prior_credit": "Fokam Souop and Bitjoka give the cyclic upper bound in Remark 12. The cited TrureTuring theorem proves its optimality over all finite abelian hosts for every tuple of positive part sizes.",
+        "revision": "662ec75d1e7d61c48ed17745cec08d4b56e1dcc6",
+        "sha256": "e9300c01036bfb2c8cfad9ea6e2a3cd653207975b87bd386c4c7e01eb50c30ce"
+      },
+      "state": "preparing",
+      "target_digest": "ece4ac92a03b00ec4d1081936ab74de536148b55868c2def87ad394bc850b526"
+    }
+  }
 }
