@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unequal sizes exclude k = 1 and equal-size tuples. The positivity assumptions exclude empty parts, and unequal positive bipartite graphs are included.",
+      "clause": "part-sizes",
+      "conclusion": "For each admissible tuple the scope of the conclusion includes both the existence of a host at the proposed order and the universal lower bound on hosts.",
+      "definitions": "Fin k uses the indices 0 through k minus one. Adding one identifies these indices with the manuscript indices 1 through k.",
+      "dependencies": "Mathlib supplies Fin and the natural number order. The target supplies all size assumptions before any host is quantified.",
+      "hypotheses": "A positive number of parts and positive sizes are required. The two unequal values enforce the unbalanced condition, so k is at least two on admissible inputs.",
+      "nonvacuity": "The tuple with sizes 1 and 2 is an admissible input. Positive sizes and k > 0 also give a positive maximum and a positive modulus.",
+      "quantifiers": "The outer universal binders cover every natural k and every tuple a indexed by Fin k. The inner existential requires two indices of unequal sizes.",
+      "scope_and_credit": "Remark 12 explicitly asks for the unbalanced case. Theorem 11 already covers the bipartite case in the paper and is included in the general target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices with the same part index have no edge even when their second coordinates differ. Singleton parts fit the same definition.",
+      "clause": "multipartite-adjacency",
+      "conclusion": "The graph appearing in both embedding clauses has every edge across the parts and has no edges between vertices in the same part.",
+      "definitions": "The vertices are dependent pairs with a first coordinate indexing a part and a second coordinate in Fin (a i). Adjacency is inequality of first coordinates.",
+      "dependencies": "The Mathlib constructor completeMultipartiteGraph supplies the undirected, loopless graph and the dependent pair vertex type.",
+      "hypotheses": "Each Fin (a i) has exactly a i vertices. The outer positivity hypothesis makes every indexed independent part nonempty.",
+      "nonvacuity": "The tuple (1, 2) gives a three-vertex graph with adjacent vertices across the parts and distinct nonadjacent vertices within the larger part.",
+      "quantifiers": "The complete multipartite graph is built for each tuple in the outer universal quantifiers and is identical on both sides of the minimum claim.",
+      "scope_and_credit": "The manuscript identifies the same complete multipartite family as Remark 12 and encodes its usual adjacency using only part membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty connection set and the trivial group are within the host domain. Their incidence or cardinality constraints are handled by the embedding premise.",
+      "clause": "host-connection-set",
+      "conclusion": "The same set requirements govern the existential cyclic witness and the universally quantified lower bound for any abelian host.",
+      "definitions": "Set A gives the subset of the carrier. Closure under negation is equivalent to equality with the negated set because negation is involutive.",
+      "dependencies": "Fintype supplies the finite cardinality, AddCommGroup supplies additive subtraction and inverses, and addCayley uses the chosen set.",
+      "hypotheses": "The hypotheses require finiteness, commutativity, inverse closure and exclusion of zero. The target lets the connection set range over all such subsets.",
+      "nonvacuity": "Admissible sets exist on every group, and the cyclic witness is required to give an admissible set that actually accepts the graph.",
+      "quantifiers": "The lower bound quantifies over each carrier A, its finite and additive abelian group structures, and every connecting set S satisfying the conditions.",
+      "scope_and_credit": "Definition 1 minimizes over finite abelian groups. Proposition 3 of the paper gives the symmetry and zero-exclusion conventions for connection sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition 1 states the adjacency condition on distinct vertices. On equal vertices both graphs have no loops and zero is excluded from S.",
+      "clause": "induced-adjacency",
+      "conclusion": "An embedding carries edges to edges and reflects them, so distinct nonadjacent source vertices remain nonadjacent in the host.",
+      "definitions": "The symbol ↪g denotes a graph embedding. Under zero exclusion and negation closure, addCayley S tests adjacency by membership of y minus x in S.",
+      "dependencies": "Mathlib provides graph embeddings and addCayley. The same difference convention is explicit at lines 83–85 of the pinned declaration file.",
+      "hypotheses": "The host-set hypotheses make the difference criterion undirected and loopless, so it agrees with the manuscript on all pairs.",
+      "nonvacuity": "Attainment requires Nonempty of the embedding type for the cyclic witness, which supplies an actual injection with the required incidence.",
+      "quantifiers": "A graph embedding injects every vertex into the host and gives the adjacency biconditional for every pair of source vertices.",
+      "scope_and_credit": "This is the induced embedding of Definition 1 and the difference-set convention of Definition 2 and Proposition 3 in the cited paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size hypotheses exclude modulus zero. Parts of size one and ties for the largest part are allowed when the full tuple is unbalanced.",
+      "clause": "cyclic-attainment",
+      "conclusion": "The order equality and induced-embedding witness together show that the candidate order is attained and give the upper-bound direction of the exact minimum.",
+      "definitions": "The finite supremum of the part sizes is their attained maximum on the nonempty set Fin k. ZMod N is the additive cyclic group of residues of order N here.",
+      "dependencies": "Mathlib supplies Finset.univ.sup, ZMod and Nat.card. The source of the cyclic construction is Remark 12 of the cited paper.",
+      "hypotheses": "All sizes and k are positive, so the computed N is positive. The existential set is closed under negation and omits zero.",
+      "nonvacuity": "Remark 12 describes a cyclic construction at this order, and the Lean proposition demands its existence as an explicit conjunct for each admissible tuple.",
+      "quantifiers": "For every admissible k and tuple there exists a connection set on the indicated cyclic group and an induced embedding for that set.",
+      "scope_and_credit": "Remark 12 gives the cyclic upper bound. The frozen question presents its value as a candidate equality, and TrureTuring supplies the full exact result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Noncyclic groups are included. Groups too small to admit the graph fall under the implication with an uninhabited embedding premise.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The inequality N ≤ Fintype.card A is the lower-bound direction. Together with cyclic attainment it characterizes the exact minimum.",
+      "definitions": "Fintype.card A counts all vertices of the host group, and N is k times the maximum part size from the preceding let binder.",
+      "dependencies": "Fintype, AddCommGroup and graph embeddings suffice to state the bound. The separate solution cites the fixed TrureTuring result for its proof.",
+      "hypotheses": "The only host requirements are finiteness, abelian addition, a valid connection set and the induced embedding of this multipartite graph.",
+      "nonvacuity": "The cyclic attainment conjunct supplies a host to which the universal comparison applies and ensures the minimization has a witness.",
+      "quantifiers": "For every admissible tuple, group, connection set and induced embedding, the target requires the candidate order to be at most the group cardinality.",
+      "scope_and_credit": "Remark 12 leaves the unbalanced optimum open, and Problem 7 revisits the family. The universal lower bound is credited to the pinned TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8972e77ccc9c193a495cc96d5d8e602877f395c41032d9c296278c809bce6323",
+  "repository": "lean4human/L4H-20261210-072418-15AC-FokamSouopBitjokaUnbalancedMultipartiteCayleyHost",
+  "reviewer_operation": "site-review-AoqB1-O0heKolbZdPA-TxmjPYQnA3sqClzWJIiQPgpA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 1 and Remark 12 identify the induced minimum over finite abelian hosts for positive unbalanced part sizes. Remark 12 constructs the stated cyclic upper bound and says the exact value is open, and Problem 7 says neither bound is known to be tight for this family. Remark 12 also contains the sentence “This bound is not tight in general”. Its worked example compares the construction with the local floor and rules out one proposed labelling at order 10. The frozen question asks whether the upper bound is exact as a candidate answer. The six checked clauses cover the graph domain and its adjacency, the host conditions, preservation and reflection of adjacency, cyclic attainment at that order, and the lower bound over every finite abelian host. The authors receive credit for the question and upper bound. The proof of the exact value is credited to the pinned TrureTuring declaration.",
+  "source_digest": "e9300c01036bfb2c8cfad9ea6e2a3cd653207975b87bd386c4c7e01eb50c30ce",
+  "target_id": "proposition"
+}
