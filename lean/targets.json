@@ -24,6 +24,30 @@
           "value": "这确定了每个不均衡完全多部图的最小宿主阶，同时给出达到该阶的宿主和对所有有限阿贝尔群成立的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "A single part, balanced tuples and zero-size parts are excluded explicitly or by the unequal-size condition. Unequal bipartite inputs, singleton parts and ties among maximal parts are permitted.",
+        "correspondence": {
+          "conclusion": "The candidate exact order is attained by a cyclic group, and every finite abelian group supporting the induced embedding has at least that order.",
+          "correspondence": "Fin k indexes the parts and Fin (a i) indexes their vertices. The finite supremum gives the maximum part size, the graph embedding captures induced adjacency, and the two bounds give the exact minimum.",
+          "definitions": "Definition 1 uses an injective map preserving and reflecting adjacency and minimizes over all finite abelian groups. Definition 2 and Proposition 3 explain differences and the symmetric zero-free connection set.",
+          "hypotheses": "The complete multipartite graph has a positive number of nonempty parts and two unequal part sizes. Each host has a finite additive abelian group with an inverse-closed connection set omitting zero.",
+          "reviewer": "site-review-AoqB1-O0heKolbZdPA-TxmjPYQnA3sqClzWJIiQPgpA",
+          "scope": "This is the unbalanced family in Remark 12 of arXiv:2609.01486v2. The proposed equality specializes the question of determining the minimum using the displayed upper bound. Problem 7 also asks for a general multi-neighborhood bound, which is a separate question.",
+          "source_statement": "The last sentence of Remark 12 asks for the exact induced abelian Cayley host order in the unbalanced case. The final paragraph of Problem 7 mentions the same example family."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for natural finite maxima, simple graph embeddings, Cayley graphs and finite additive groups. The separate proof uses the pinned TrureTuring theorem result.",
+        "domains": "Part counts and sizes are natural numbers. The universal bound ranges over arbitrary finite additive abelian groups and admissible subsets, with cyclic groups furnishing the attainment witness.",
+        "evidence": {
+          "audit_sha256": "696e451100a122b09614620bf887d760d93b9875258d3c9d5d3204d816a9f141",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8972e77ccc9c193a495cc96d5d8e602877f395c41032d9c296278c809bce6323"
+        },
+        "nonvacuity": "The sizes 1 and 2 satisfy all part conditions and give candidate order 4. The attainment clause requires an admissible set and induced embedding on the cyclic group at the candidate order for every allowed tuple.",
+        "preparer": "site-publication-662ec75d1e7d61c48ed17745cec08d4b56e1dcc6",
+        "reviewer": "site-review-AoqB1-O0heKolbZdPA-TxmjPYQnA3sqClzWJIiQPgpA",
+        "source_sha256": "e9300c01036bfb2c8cfad9ea6e2a3cd653207975b87bd386c4c7e01eb50c30ce",
+        "target_digest": "ece4ac92a03b00ec4d1081936ab74de536148b55868c2def87ad394bc850b526"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "662ec75d1e7d61c48ed17745cec08d4b56e1dcc6",
         "sha256": "e9300c01036bfb2c8cfad9ea6e2a3cd653207975b87bd386c4c7e01eb50c30ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ece4ac92a03b00ec4d1081936ab74de536148b55868c2def87ad394bc850b526"
     }
   }
